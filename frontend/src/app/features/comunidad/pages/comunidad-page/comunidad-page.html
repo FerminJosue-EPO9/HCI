@@ -1,0 +1,125 @@
+<!-- Portada -->
+<section class="portada-comunidad">
+  <div class="portada-comunidad__contenedor">
+    <div class="portada-comunidad__cuadricula">
+      <div class="portada-comunidad__columna">
+        <div class="portada-comunidad__tarjeta">
+          <span class="material-symbols-outlined portada-comunidad__icono">favorite</span>
+          <span class="portada-comunidad__resalte">Red Solidaria Xalapeña</span>
+        </div>
+        <h1 class="portada-comunidad__titulo">
+          Comunidad <span class="portada-comunidad__resalte-2">Patitas Suaves</span>: Unidos por el
+          Bienestar Animal
+        </h1>
+        <p class="portada-comunidad__texto">
+          Un espacio ciudadano para enterarte de eventos benéficos locales, colectas de alimento,
+          jornadas de esterilización a bajo costo y difusión activa de rescates y reportes
+          comunitarios en toda Xalapa y alrededores.
+        </p>
+        <div class="portada-comunidad__fila">
+          <a class="portada-comunidad__boton" routerLink="/comunidad" fragment="cartelera">
+            <span class="material-symbols-outlined portada-comunidad__icono-2">calendar_month</span>
+            Ver Próximos Eventos
+          </a>
+          <a class="portada-comunidad__boton-2" routerLink="/comunidad" fragment="extraviados">
+            <span class="material-symbols-outlined portada-comunidad__icono-3">campaign</span>
+            Mascotas Extraviadas
+          </a>
+        </div>
+      </div>
+      <div class="portada-comunidad__bloque">
+        <div class="portada-comunidad__tarjeta-2">
+          <div class="portada-comunidad__bloque-2">
+            <img
+              class="portada-comunidad__imagen"
+              ngSrc="assets/images/portadas/perroneta.jpg"
+              alt="Perro rescatado con pañoleta rosa a bordo de la Perroneta, la camioneta de rescate"
+              fill
+              priority
+            />
+            <div class="portada-comunidad__capa">
+              <span class="portada-comunidad__etiqueta"></span>
+              <span>¡La Perroneta Activa!</span>
+            </div>
+          </div>
+          <div class="portada-comunidad__fila-2">
+            <div>
+              <p class="portada-comunidad__texto-2">Rescate Animal Comunitario</p>
+              <p class="portada-comunidad__texto-3">1,400+ Vidas Transformadas</p>
+            </div>
+            <div class="portada-comunidad__insignia-icono">
+              <span class="material-symbols-outlined portada-comunidad__icono-4">pets</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pestañas -->
+<section #navegacion class="navegacion-comunidad">
+  <div class="navegacion-comunidad__tarjeta" role="tablist" aria-label="Contenido de la comunidad">
+    @for (pestana of pestanas; track pestana.id; let i = $index) {
+      @let seleccionada = activa() === pestana.id;
+      <button
+        #botonPestana
+        type="button"
+        role="tab"
+        [id]="'pestana-' + pestana.id"
+        [attr.aria-controls]="'panel-' + pestana.id"
+        [attr.aria-selected]="seleccionada"
+        [tabIndex]="seleccionada ? 0 : -1"
+        [class.navegacion-comunidad__pestana]="!seleccionada"
+        [class.navegacion-comunidad__pestana-activa]="seleccionada"
+        (click)="elegir(pestana.id)"
+        (keydown)="moverConTeclado($event, i)"
+      >
+        <span class="material-symbols-outlined navegacion-comunidad__icono">{{
+          pestana.icono
+        }}</span>
+        {{ pestana.etiqueta }}
+      </button>
+    }
+  </div>
+</section>
+
+<!-- Paneles: se crean al abrir su pestaña por primera vez y luego solo se ocultan -->
+@for (pestana of pestanas; track pestana.id) {
+  <div
+    role="tabpanel"
+    [id]="'panel-' + pestana.id"
+    [attr.aria-labelledby]="'pestana-' + pestana.id"
+    [hidden]="activa() !== pestana.id"
+  >
+    @if (abiertas().has(pestana.id)) {
+      @switch (pestana.id) {
+        @case ('cartelera') {
+          <app-cartelera-eventos />
+        }
+        @case ('extraviados') {
+          <app-mascotas-buscadas />
+        }
+        @case ('historias') {
+          <app-difusion />
+        }
+      }
+    }
+  </div>
+}
+
+<!-- Alianzas -->
+<section class="alianzas">
+  <div class="alianzas__contenedor">
+    <app-ficha-llamado
+      icono="handshake"
+      titulo="¿Tienes un negocio, banda o colectivo y quieres organizar un evento a beneficio?"
+      texto="Sumamos esfuerzos con escuelas, empresas locales y eventos culturales para centros de acopio y rifas solidarias."
+      textoBoton="Escríbenos por WhatsApp"
+      [enlace]="
+        'Hola, me gustaría proponer una alianza o evento con Patitas Suaves' | enlaceWhatsapp
+      "
+      externo
+    />
+  </div>
+</section>

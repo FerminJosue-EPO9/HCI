@@ -1,0 +1,79 @@
+<!-- Catálogo de adopción -->
+<section class="catalogo-adopcion">
+  <div class="catalogo-adopcion__capa-2"></div>
+  <div class="catalogo-adopcion__capa-3"></div>
+  <div class="catalogo-adopcion__contenedor">
+    <div class="catalogo-adopcion__bloque-2">
+      <div class="catalogo-adopcion__tarjeta-2">
+        <span class="catalogo-adopcion__etiqueta-2"></span>Programa clínico de adopciones en Xalapa
+      </div>
+      <h1 class="catalogo-adopcion__titulo">
+        ¿Nos echas una patita?<br /><span class="catalogo-adopcion__resalte-2"
+          >Ayúdales a encontrar hogar</span
+        >
+      </h1>
+      <p class="catalogo-adopcion__texto-2">
+        Todos nuestros peludos han sido rescatados, rehabilitados médica y emocionalmente, vacunados
+        y esterilizados. Cada uno cuenta con expediente clínico verificado listo para integrarse a
+        una familia responsable.
+      </p>
+    </div>
+
+    <app-encabezado-seccion
+      class="catalogo-adopcion__encabezado"
+      id="opciones-adopcion"
+      etiqueta="Opciones para adoptar"
+      titulo="Tu mejor amigo te está esperando"
+      texto="Explora todo nuestro repertorio de animalitos y amigos que puedes adoptar a través de 4 sencillos pasos; si quieres, puedes hacer uso de los filtros para encontrar a tu nuevo mejor amigo más rápido"
+    />
+
+    <app-filtros-adopcion />
+
+    <div class="catalogo-adopcion__cuadricula-3">
+      @for (mascota of catalogo.visibles(); track mascota.nombre) {
+        <app-ficha-mascota [mascota]="mascota" (solicitar)="mascotaElegida.set($event)" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Proceso de adopción responsable -->
+<section class="proceso-adopcion">
+  <div class="proceso-adopcion__contenedor">
+    <app-encabezado-seccion
+      class="proceso-adopcion__encabezado"
+      id="proceso-adopcion"
+      etiqueta="¿Qué necesito para poder adoptar?"
+      titulo="Proceso de Adopción Responsable en 4 Pasos"
+      texto="Garantizamos una transición armónica basada en el bienestar animal y la seguridad de tu entorno familiar."
+    />
+    <div class="proceso-adopcion__cuadricula">
+      @for (paso of pasos; track paso.titulo; let i = $index) {
+        <div class="proceso-adopcion__tarjeta">
+          <div class="proceso-adopcion__insignia-icono">0{{ i + 1 }}</div>
+          <h3 class="proceso-adopcion__subtitulo">{{ paso.titulo }}</h3>
+          <p class="proceso-adopcion__texto">{{ paso.texto }}</p>
+          <div class="proceso-adopcion__fila">
+            <span class="material-symbols-outlined proceso-adopcion__icono">{{ paso.icono }}</span>
+            {{ paso.nota }}
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Apoyo sin adoptar -->
+<section class="apadrinamiento">
+  <div class="apadrinamiento__contenedor">
+    <app-ficha-llamado
+      icono="savings"
+      titulo="¿No cuentas con espacio para adoptar en este momento?"
+      texto="Descubre como puedes apoyarnos a través de donaciones, ya sea monetarias o en especie; así, aseguras alimento de calidad, vacunas preventivas y tratamientos clínicos para quienes aún esperan un hogar definitivo."
+      textoBoton="Cómo ayudar"
+      enlace="/como-ayudar"
+    />
+  </div>
+</section>
+
+<app-dialogo-adopcion [mascota]="mascotaElegida()" (cerrado)="mascotaElegida.set(null)" />

@@ -1,0 +1,4 @@
+// Estilos globales: fuentes, variables CSS del tema, reset y documento.
+// Los estilos de cada componente viven junto a su componente (*.scss).
+@use 'styles/fonts';
+@use 'styles/base';

@@ -1,0 +1,95 @@
+<header class="encabezado">
+  <div class="encabezado__contenedor">
+    <div class="encabezado__fila">
+      <img
+        class="encabezado__logo"
+        ngSrc="assets/images/logo.jpg"
+        width="359"
+        height="512"
+        alt="Patitas Suaves Xalapa"
+        priority
+      />
+      <a class="encabezado__nombre" routerLink="/">
+        Patitas Suaves <span class="encabezado__resalte">Xalapa</span>
+      </a>
+    </div>
+
+    <nav
+      #menu
+      class="encabezado__navegacion"
+      id="menu-principal"
+      aria-label="Menú principal"
+      [class.active]="menuAbierto()"
+      (click)="cerrarAlElegir($event)"
+    >
+      @for (pagina of paginas; track pagina.ruta) {
+        <div
+          class="encabezado__elemento"
+          (mouseenter)="abrirSubmenu(pagina)"
+          (mouseleave)="cerrarSubmenu()"
+          (focusin)="abrirSubmenu(pagina)"
+          (focusout)="cerrarAlSalirDelFoco($event)"
+          (keydown.escape)="volverAlEnlace(enlacePagina)"
+        >
+          <a
+            #enlacePagina
+            [routerLink]="pagina.ruta"
+            routerLinkActive
+            #enlace="routerLinkActive"
+            [routerLinkActiveOptions]="{ exact: !!pagina.exacta }"
+            ariaCurrentWhenActive="page"
+            [class.encabezado__enlace]="!enlace.isActive"
+            [class.encabezado__enlace-activo]="enlace.isActive"
+          >
+            <span class="encabezado__etiqueta">{{ pagina.etiqueta }}</span>
+            @if (pagina.secciones) {
+              <span class="material-symbols-outlined encabezado__flecha" aria-hidden="true"
+                >expand_more</span
+              >
+            }
+            <span class="encabezado__descripcion">{{ pagina.descripcion }}</span>
+          </a>
+
+          @if (pagina.secciones && submenuAbierto() === pagina.ruta) {
+            <ul class="encabezado__submenu">
+              @for (seccion of pagina.secciones; track seccion.fragmento) {
+                <li>
+                  <a
+                    class="encabezado__subopcion"
+                    [routerLink]="pagina.ruta"
+                    [fragment]="seccion.fragmento"
+                    >{{ seccion.etiqueta }}</a
+                  >
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
+      <button class="encabezado__opcion-ingresar" type="button">
+        <span class="encabezado__etiqueta">Ingresar</span>
+        <span class="encabezado__descripcion">Gestión de contenido</span>
+      </button>
+    </nav>
+
+    <div class="encabezado__acciones">
+      <a class="encabezado__boton-donar" routerLink="/como-ayudar" fragment="donaciones-economicas">
+        Donar Ahora / Apoyar
+      </a>
+      <button class="encabezado__boton-ingresar" type="button">Ingresar</button>
+      <button
+        #botonMenu
+        class="encabezado__menu-boton"
+        type="button"
+        aria-controls="menu-principal"
+        [attr.aria-expanded]="menuAbierto()"
+        [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
+        (click)="alternarMenu()"
+      >
+        <span class="material-symbols-outlined encabezado__menu-icono" aria-hidden="true">
+          {{ menuAbierto() ? 'close' : 'menu' }}
+        </span>
+      </button>
+    </div>
+  </div>
+</header>

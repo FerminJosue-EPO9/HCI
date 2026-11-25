@@ -1,0 +1,137 @@
+@use 'mixins' as *;
+
+// Celular: dos filas compactas (ícono + texto arriba, los 2 botones repartidos abajo) con
+// esquinas redondeadas. Desde 640px: una sola fila en forma de píldora.
+.barra-contacto {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  width: 92%;
+  max-width: 56rem;
+  transform: translateX(-50%);
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.625rem;
+  border-radius: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-borde-suave) 50%, transparent);
+  background-color: color-mix(in srgb, var(--color-blanco) 95%, transparent);
+  padding: 0.75rem;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  @include transicion-total(300ms);
+
+  @include desde(sm) {
+    bottom: 1.25rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 9999px;
+    padding: 1rem;
+  }
+}
+
+.barra-contacto__fila {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+
+  @include desde(sm) {
+    gap: 0.75rem;
+  }
+}
+
+.barra-contacto__insignia-icono {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-oro);
+  color: var(--color-blanco);
+
+  @include desde(sm) {
+    height: 2.5rem;
+    width: 2.5rem;
+  }
+}
+
+.barra-contacto__icono {
+  font-size: 20px;
+}
+
+.barra-contacto__bloque {
+  min-width: 0;
+  text-align: left;
+
+  @include desde(sm) {
+    min-width: auto;
+  }
+}
+
+.barra-contacto__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-negro);
+}
+
+.barra-contacto__texto {
+  font-family: var(--fuente-texto);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.375;
+  color: var(--color-negro);
+}
+
+.barra-contacto__acciones {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+
+  @include desde(sm) {
+    gap: 0.75rem;
+  }
+}
+
+// "WhatsApp" y "Donar": botones principales oro
+.barra-contacto__boton {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-oro);
+  padding: 0.625rem 1.25rem;
+  font-family: var(--fuente-titulos);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: var(--color-blanco);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  @include transicion-color;
+
+  &:hover {
+    background-color: var(--color-oro-oscuro);
+  }
+
+  @include desde(sm) {
+    flex: initial;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.barra-contacto__boton-icono {
+  font-size: 18px;
+}

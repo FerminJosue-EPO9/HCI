@@ -1,0 +1,17 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, var(--color-verde-palido) 30%, transparent);
+  padding: 1rem;
+  font-family: var(--fuente-texto);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: var(--color-verde);
+}
+
+.mensaje-exito__icono {
+  font-size: 1.375rem;
+}

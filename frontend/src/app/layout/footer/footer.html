@@ -1,0 +1,75 @@
+<footer class="pie">
+  <div class="pie__contenedor">
+    <div class="pie__cuadricula">
+      <div class="pie__columna">
+        <span class="pie__marca">Patitas Suaves</span>
+        <p class="pie__lema">“{{ organizacion.lema }}”</p>
+        <p class="pie__descripcion">
+          Organización sin fines de lucro dedicada al rescate médico digno, rehabilitación integral
+          y adopción amorosa en Xalapa, Veracruz.
+        </p>
+      </div>
+
+      <div class="pie__columna-enlaces">
+        <h3 class="pie__subtitulo">Enlaces Rápidos</h3>
+        <nav class="pie__navegacion" aria-label="Enlaces rápidos">
+          @for (pagina of paginas; track pagina.ruta) {
+            <a
+              [routerLink]="pagina.ruta"
+              routerLinkActive
+              #enlace="routerLinkActive"
+              [routerLinkActiveOptions]="{ exact: !!pagina.exacta }"
+              ariaCurrentWhenActive="page"
+              [class.pie__enlace]="!enlace.isActive"
+              [class.pie__enlace-activo]="enlace.isActive"
+              >{{ pagina.etiqueta }}</a
+            >
+          }
+        </nav>
+      </div>
+
+      <div class="pie__columna-enlaces">
+        <h3 class="pie__subtitulo">Contacto y Visitas</h3>
+        <div class="pie__contacto">
+          <div class="pie__dato">
+            <span class="material-symbols-outlined pie__icono">chat</span>
+            <span
+              >WhatsApp: <strong>{{ organizacion.whatsapp }}</strong></span
+            >
+          </div>
+          <div class="pie__dato">
+            <span class="material-symbols-outlined pie__icono">location_on</span>
+            <span>{{ organizacion.ubicacion }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pie__columna">
+        <h3 class="pie__subtitulo">Comunidad Digital</h3>
+        <div class="pie__redes">
+          <span
+            >Facebook: <strong>{{ organizacion.facebook }}</strong></span
+          >
+          <span
+            >Instagram: <strong>{{ organizacion.instagram }}</strong></span
+          >
+          <span
+            >Correo: <strong>{{ organizacion.correo }}</strong></span
+          >
+        </div>
+        <div class="pie__proyecto">
+          <p class="pie__proyecto-etiqueta">Proyecto Universitario</p>
+          <p class="pie__proyecto-texto">Diseño UI/UX — <strong>Universidad del Istmo</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pie__legal">
+      <p>© 2026 {{ organizacion.nombre }}. Todos los derechos reservados.</p>
+      <div class="pie__enlaces-legales">
+        <a class="pie__enlace-legal" routerLink="/privacidad">Políticas de privacidad</a>
+        <a class="pie__enlace-legal" routerLink="/terminos">Términos de uso</a>
+      </div>
+    </div>
+  </div>
+</footer>

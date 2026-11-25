@@ -1,0 +1,115 @@
+<section class="voluntariado">
+  <div class="voluntariado__contenedor">
+    <div class="voluntariado__cuadricula-2">
+      <div class="voluntariado__columna-2">
+        <div>
+          <span class="voluntariado__resalte-2">Suma tus Manos</span>
+          <h2 class="voluntariado__titulo">
+            Programa de Voluntariado &amp; Alianzas Universitarias
+          </h2>
+          <p class="voluntariado__texto">
+            Trabajamos de la mano con estudiantes de la Universidad Veracruzana (UV), Universidad
+            del Istmo y amantes de los animales en Xalapa. ¡Tu tiempo y talento cambian vidas!
+          </p>
+        </div>
+        <div class="voluntariado__bloque">
+          @for (forma of formasDeAyudar; track forma.titulo) {
+            <div class="voluntariado__tarjeta">
+              <div class="voluntariado__insignia-icono">
+                <span class="material-symbols-outlined voluntariado__icono">{{ forma.icono }}</span>
+              </div>
+              <div class="voluntariado__columna-3">
+                <span class="voluntariado__resalte">{{ forma.titulo }}</span>
+                <span class="voluntariado__resalte-3">{{ forma.texto }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="voluntariado__tarjeta-2" id="registro-voluntario">
+        <div class="voluntariado__columna-4">
+          <h3 class="voluntariado__subtitulo">Inscríbete como Voluntario</h3>
+          <p class="voluntariado__texto-2">
+            Completa tus datos y nos pondremos en contacto contigo vía WhatsApp.
+          </p>
+        </div>
+        <form class="voluntariado__formulario" (submit)="enviar($event)">
+          <div class="voluntariado__cuadricula">
+            <div class="voluntariado__columna">
+              <label class="voluntariado__etiqueta-campo" for="vol-nombre">Nombre Completo *</label>
+              <input
+                class="voluntariado__campo"
+                id="vol-nombre"
+                type="text"
+                placeholder="Ej. Sofía Hernández"
+                [formField]="formulario.nombre"
+              />
+            </div>
+            <div class="voluntariado__columna">
+              <label class="voluntariado__etiqueta-campo" for="vol-telefono">
+                Teléfono Celular / WhatsApp *
+              </label>
+              <input
+                class="voluntariado__campo"
+                id="vol-telefono"
+                type="tel"
+                placeholder="Ej. 228 123 4567"
+                [formField]="formulario.telefono"
+              />
+            </div>
+          </div>
+          <div class="voluntariado__cuadricula">
+            <div class="voluntariado__columna">
+              <label class="voluntariado__etiqueta-campo" for="vol-area">
+                ¿Cómo te gustaría apoyar? *
+              </label>
+              <select class="voluntariado__selector" id="vol-area" [formField]="formulario.area">
+                <option value="">Selecciona una opción</option>
+                @for (area of areas; track area.valor) {
+                  <option [value]="area.valor">{{ area.etiqueta }}</option>
+                }
+              </select>
+            </div>
+            <div class="voluntariado__columna">
+              <label class="voluntariado__etiqueta-campo" for="vol-disponibilidad">
+                Disponibilidad de Horario *
+              </label>
+              <select
+                class="voluntariado__selector"
+                id="vol-disponibilidad"
+                [formField]="formulario.disponibilidad"
+              >
+                <option value="">Selecciona tus días libres</option>
+                @for (horario of horarios; track horario.valor) {
+                  <option [value]="horario.valor">{{ horario.etiqueta }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="voluntariado__columna">
+            <label class="voluntariado__etiqueta-campo" for="vol-comentarios">
+              Comentarios o Experiencia Previa
+            </label>
+            <textarea
+              class="voluntariado__campo-texto"
+              id="vol-comentarios"
+              rows="3"
+              placeholder="Cuéntanos si tienes mascotas en casa, si estudias en Xalapa o en qué proyecto te gustaría involucrarte..."
+              [formField]="formulario.comentarios"
+            ></textarea>
+          </div>
+          <div class="voluntariado__bloque-2">
+            <button class="voluntariado__boton" type="submit">
+              <span class="material-symbols-outlined voluntariado__icono-2">send</span>
+              Enviar Registro de Voluntario
+            </button>
+          </div>
+          @if (agradecimiento(); as mensaje) {
+            <app-mensaje-exito>{{ mensaje }}</app-mensaje-exito>
+          }
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

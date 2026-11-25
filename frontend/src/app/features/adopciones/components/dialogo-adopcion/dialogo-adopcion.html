@@ -1,0 +1,108 @@
+<dialog
+  #dialogo
+  class="dialogo-adopcion"
+  aria-labelledby="dialogo-adopcion-titulo"
+  (close)="cerrado.emit()"
+>
+  @let elegida = mascota();
+  <div class="dialogo-adopcion__fila">
+    <div class="dialogo-adopcion__fila-2">
+      <div class="dialogo-adopcion__insignia-icono">
+        <span class="material-symbols-outlined dialogo-adopcion__icono">pets</span>
+      </div>
+      <div>
+        <h2 class="dialogo-adopcion__subtitulo" id="dialogo-adopcion-titulo">
+          {{ elegida ? 'Adoptar a ' + elegida.nombre : 'Solicitud de Adopción' }}
+        </h2>
+        <p class="dialogo-adopcion__texto">
+          {{ elegida ? elegida.detalle + ' · ' + elegida.sexo : 'Completa tus datos de contacto' }}
+        </p>
+      </div>
+    </div>
+    <button class="dialogo-adopcion__boton" type="button" aria-label="Cerrar" (click)="cerrar()">
+      <span class="material-symbols-outlined dialogo-adopcion__icono-2">close</span>
+    </button>
+  </div>
+
+  <form class="dialogo-adopcion__formulario" (submit)="enviar($event)">
+    <!-- Solo esta parte se desplaza; el encabezado y los botones quedan fijos -->
+    <div class="dialogo-adopcion__campos">
+      <div>
+        <label class="dialogo-adopcion__etiqueta-campo" for="adopcion-nombre"
+          >Nombre completo *</label
+        >
+        <input
+          class="dialogo-adopcion__campo"
+          id="adopcion-nombre"
+          type="text"
+          placeholder="Ej. Mariana Solís Gómez"
+          [formField]="formulario.nombre"
+        />
+      </div>
+      <div class="dialogo-adopcion__cuadricula">
+        <div>
+          <label class="dialogo-adopcion__etiqueta-campo" for="adopcion-telefono">
+            WhatsApp / Teléfono *
+          </label>
+          <input
+            class="dialogo-adopcion__campo"
+            id="adopcion-telefono"
+            type="tel"
+            placeholder="228 123 4567"
+            [formField]="formulario.telefono"
+          />
+        </div>
+        <div>
+          <label class="dialogo-adopcion__etiqueta-campo" for="adopcion-colonia">
+            Colonia / Zona de Xalapa *
+          </label>
+          <input
+            class="dialogo-adopcion__campo"
+            id="adopcion-colonia"
+            type="text"
+            placeholder="Ej. Las Ánimas, Coatepec..."
+            [formField]="formulario.colonia"
+          />
+        </div>
+      </div>
+      <div>
+        <label class="dialogo-adopcion__etiqueta-campo" for="adopcion-mascotas">
+          ¿Tienes otras mascotas actualmente?
+        </label>
+        <select
+          class="dialogo-adopcion__selector"
+          id="adopcion-mascotas"
+          [formField]="formulario.otrasMascotas"
+        >
+          <option value="no">No, sería mi única mascota</option>
+          <option value="perros">Sí, perro(s)</option>
+          <option value="gatos">Sí, gato(s)</option>
+          <option value="ambos">Sí, perros y gatos</option>
+        </select>
+      </div>
+      <div>
+        <label class="dialogo-adopcion__etiqueta-campo" for="adopcion-motivo">
+          ¿Por qué deseas adoptar a este peludo?
+        </label>
+        <textarea
+          class="dialogo-adopcion__campo-texto"
+          id="adopcion-motivo"
+          rows="3"
+          placeholder="Cuéntanos brevemente sobre tu rutina y espacio de vivienda..."
+          [formField]="formulario.motivo"
+        ></textarea>
+      </div>
+      <div class="dialogo-adopcion__tarjeta">
+        <span class="material-symbols-outlined dialogo-adopcion__icono-3">info</span>
+        <p class="dialogo-adopcion__texto-2">
+          Al enviar esta solicitud, nuestro equipo de trabajo social voluntario te contactará en
+          menos de 24 horas hábiles para coordinar la entrevista.
+        </p>
+      </div>
+    </div>
+    <div class="dialogo-adopcion__fila-3">
+      <button class="dialogo-adopcion__boton-2" type="button" (click)="cerrar()">Cancelar</button>
+      <button class="dialogo-adopcion__boton-3" type="submit">Enviar Solicitud</button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,18 @@
+<div class="ficha-llamado">
+  <div class="ficha-llamado__fila">
+    <div class="ficha-llamado__insignia-icono">
+      <span class="material-symbols-outlined ficha-llamado__icono">{{ icono() }}</span>
+    </div>
+    <div>
+      <h2 class="ficha-llamado__titulo">{{ titulo() }}</h2>
+      <p class="ficha-llamado__texto">{{ texto() }}</p>
+    </div>
+  </div>
+  @if (externo()) {
+    <a class="ficha-llamado__boton" [href]="enlace()" rel="noopener noreferrer" target="_blank">
+      {{ textoBoton() }}
+    </a>
+  } @else {
+    <a class="ficha-llamado__boton" [routerLink]="enlace()">{{ textoBoton() }}</a>
+  }
+</div>

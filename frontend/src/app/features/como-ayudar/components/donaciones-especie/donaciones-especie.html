@@ -1,0 +1,79 @@
+<section class="donaciones-especie">
+  <div class="donaciones-especie__contenedor">
+    <div class="donaciones-especie__bloque" id="donaciones-especie">
+      <span class="donaciones-especie__resalte-2">Insumos Vitales</span>
+      <h2 class="donaciones-especie__titulo">Donaciones en Especie: Lo Que Más Necesitamos Hoy</h2>
+      <p class="donaciones-especie__texto-2">
+        Si prefieres donar artículos físicos directamente en mano, esta lista detalla los
+        suministros clínicos, nutricionales y de cobijo de consumo diario.
+      </p>
+    </div>
+
+    <div class="donaciones-especie__tarjeta-2">
+      <div class="donaciones-especie__cuadricula">
+        @for (categoria of categorias; track categoria.titulo) {
+          <div class="donaciones-especie__tarjeta">
+            <div>
+              <div class="donaciones-especie__insignia-icono">
+                <span class="material-symbols-outlined donaciones-especie__icono-2">{{
+                  categoria.icono
+                }}</span>
+              </div>
+              <h3 class="donaciones-especie__subtitulo">{{ categoria.titulo }}</h3>
+              <p class="donaciones-especie__texto-3">{{ categoria.texto }}</p>
+              <ul class="donaciones-especie__lista">
+                @for (insumo of categoria.insumos; track insumo) {
+                  <li class="donaciones-especie__elemento">
+                    <span class="material-symbols-outlined donaciones-especie__icono"
+                      >check_circle</span
+                    >
+                    <span>{{ insumo }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+            <div class="donaciones-especie__tarjeta-3">
+              <span class="donaciones-especie__resalte-3">{{ categoria.prioridad }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Puntos de entrega y acopio -->
+      <div class="donaciones-especie__columna">
+        <div class="donaciones-especie__tarjeta-4">
+          <div class="donaciones-especie__columna-2">
+            <span class="donaciones-especie__resalte-6">Logística y Entrega</span>
+            <h3 class="donaciones-especie__subtitulo-2">Puntos Oficiales de Acopio en Xalapa</h3>
+            <p class="donaciones-especie__texto">
+              Por bioseguridad de los animalitos internados, las entregas se coordinan con previa
+              cita o en puntos de reunión céntricos.
+            </p>
+          </div>
+          <a
+            class="donaciones-especie__boton"
+            [href]="'Hola, tengo un donativo en especie para entregar' | enlaceWhatsapp"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span class="material-symbols-outlined donaciones-especie__icono-5"
+              >calendar_add_on</span
+            >
+            Agendar Entrega
+          </a>
+        </div>
+        <div class="donaciones-especie__cuadricula">
+          @for (punto of puntosAcopio; track punto.nombre) {
+            <div class="donaciones-especie__tarjeta-5">
+              <div class="donaciones-especie__fila">
+                <span class="material-symbols-outlined">{{ punto.icono }}</span>
+                <span class="donaciones-especie__resalte">{{ punto.nombre }}</span>
+              </div>
+              <p class="donaciones-especie__texto">{{ punto.texto }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

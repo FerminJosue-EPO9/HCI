@@ -1,0 +1,82 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.ficha-llamado {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 1rem;
+  background-color: var(--color-gris-tarjeta);
+  padding: 1.5rem;
+  text-align: center;
+
+  @include desde(md) {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+.ficha-llamado__fila {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ficha-llamado__insignia-icono {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-blanco-calido);
+  color: var(--color-texto-tenue);
+}
+
+.ficha-llamado__icono {
+  font-size: 24px;
+}
+
+.ficha-llamado__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--color-titulo-tarjeta);
+}
+
+.ficha-llamado__texto {
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--color-texto-tarjeta);
+}
+
+.ficha-llamado__boton {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--color-blanco-calido);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  font-family: var(--fuente-titulos);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  color: var(--color-texto-tenue);
+  @include transicion-color;
+
+  &:hover {
+    color: var(--color-titulo-tarjeta);
+  }
+}

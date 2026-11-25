@@ -1,0 +1,93 @@
+// ==========================================================
+// Mixins compartidos. En cualquier .scss de componente:
+//   @use 'mixins' as *;
+// ==========================================================
+
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables';
+
+// ---------- Tamaños proporcionales (computadoras) ----------
+
+/// Tamaño que se adapta al ancho de la ventana en computadoras: es igual al diseño cuando la
+/// ventana mide 80rem o más, y se reduce en la misma proporción en ventanas más angostas
+/// (hasta el 80 %, que corresponde al ancho de 64rem donde empieza el diseño de computadora).
+/// Ejemplo: gap: proporcional(1.75rem);  →  clamp(1.4rem, 2.1875vw, 1.75rem)
+@function proporcional($tamano) {
+  @return clamp(#{$tamano * 0.8}, #{math.div($tamano, 80rem) * 100vw}, #{$tamano});
+}
+
+// ---------- Consultas de medios ----------
+
+/// A partir de ese ancho: desde(lg) → @media (width >= 64rem)
+@mixin desde($punto) {
+  @media (width >= #{map.get(variables.$puntos-de-quiebre, $punto)}) {
+    @content;
+  }
+}
+
+/// Por debajo de ese ancho: hasta(lg) → @media (width < 64rem)
+@mixin hasta($punto) {
+  @media (width < #{map.get(variables.$puntos-de-quiebre, $punto)}) {
+    @content;
+  }
+}
+
+/// Entre dos anchos: entre(md, lg) → @media (48rem <= width < 64rem)
+@mixin entre($desde, $hasta) {
+  @media (#{map.get(variables.$puntos-de-quiebre, $desde)} <= width < #{map.get(variables.$puntos-de-quiebre, $hasta)}) {
+    @content;
+  }
+}
+
+// ---------- Patrones de maquetación ----------
+
+/// Host de una página enrutada: sus secciones se apilan a todo el ancho
+@mixin pagina {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+/// Contenedor centrado de 80rem con márgenes laterales de 1.5rem (3rem desde lg)
+@mixin contenedor {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+
+  @include desde(lg) {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/// Destino de un enlace con #fragmento: al llegar queda 1rem debajo del encabezado fijo (5rem)
+@mixin destino-de-ancla {
+  scroll-margin-top: 6rem;
+}
+
+/// Texto solo para lectores de pantalla
+@mixin solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/// Transición estándar de color (botones y enlaces)
+@mixin transicion-color($duracion: 150ms) {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: $duracion;
+}
+
+/// Transición estándar de todas las propiedades
+@mixin transicion-total($duracion: 150ms) {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: $duracion;
+}

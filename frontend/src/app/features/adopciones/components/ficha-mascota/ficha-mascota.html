@@ -1,0 +1,27 @@
+@let datos = mascota();
+<div class="catalogo-adopcion__bloque">
+  <img class="catalogo-adopcion__imagen" [ngSrc]="datos.imagen" [alt]="datos.nombre" fill />
+  <div class="catalogo-adopcion__capa">
+    <span class="catalogo-adopcion__etiqueta-3">{{ datos.etiqueta }}</span>
+  </div>
+</div>
+<div class="catalogo-adopcion__columna">
+  <div class="catalogo-adopcion__fila">
+    <h3 class="catalogo-adopcion__subtitulo">{{ datos.nombre }}</h3>
+    <span class="catalogo-adopcion__resalte-9">{{ datos.sexo }} · {{ datos.peso }}</span>
+  </div>
+  <p class="catalogo-adopcion__texto">{{ datos.descripcion }}</p>
+  <div class="catalogo-adopcion__columna-3">
+    <div class="catalogo-adopcion__fila-6">
+      @for (cuidado of cuidados; track cuidado) {
+        <span class="catalogo-adopcion__resalte">
+          <span class="material-symbols-outlined catalogo-adopcion__icono">check_circle</span>
+          {{ cuidado }}
+        </span>
+      }
+    </div>
+    <button class="catalogo-adopcion__boton-4" type="button" (click)="solicitar.emit(datos)">
+      Solicitar Adopción
+    </button>
+  </div>
+</div>

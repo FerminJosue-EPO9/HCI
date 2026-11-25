@@ -1,0 +1,269 @@
+@use 'mixins' as *;
+
+// El diálogo nunca rebasa la ventana: deja un margen alrededor en celular (92 % del ancho)
+// y en pantallas bajas (90 % del alto). Encabezado y botones fijos; los campos se desplazan.
+.dialogo-adopcion {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: auto;
+  margin-bottom: auto;
+  width: 92%;
+  max-width: 32rem;
+  max-height: 90dvh;
+  overflow: hidden;
+  flex-direction: column;
+  border-radius: 1rem;
+  background-color: var(--color-blanco);
+  padding: 0;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  &[open] {
+    display: flex;
+  }
+
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--color-negro) 55%, transparent);
+  }
+}
+
+.dialogo-adopcion__fila {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-gris-tarjeta);
+  padding: 1.5rem;
+}
+
+.dialogo-adopcion__fila-2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dialogo-adopcion__insignia-icono {
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-oro);
+  color: var(--color-blanco);
+}
+
+.dialogo-adopcion__icono {
+  font-size: 20px;
+}
+
+.dialogo-adopcion__subtitulo {
+  font-family: var(--fuente-titulos);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--color-titulo-tarjeta);
+}
+
+.dialogo-adopcion__texto {
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--color-texto-tarjeta);
+}
+
+.dialogo-adopcion__boton {
+  display: flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-blanco);
+  color: var(--color-titulo-tarjeta);
+
+  &:hover {
+    background-color: var(--color-gris-mosaico);
+  }
+}
+
+.dialogo-adopcion__icono-2 {
+  font-size: 18px;
+}
+
+.dialogo-adopcion__formulario {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.dialogo-adopcion__campos {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem;
+}
+
+.dialogo-adopcion__etiqueta-campo {
+  margin-bottom: 0.25rem;
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: var(--color-negro);
+}
+
+.dialogo-adopcion__campo {
+  width: 100%;
+  border-radius: 0.75rem;
+  border-width: 0px;
+  background-color: var(--color-fondo-franja);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    background-color: var(--color-blanco);
+    box-shadow: 0 0 0 2px rgb(144 134 81 / 0.3);
+  }
+}
+
+.dialogo-adopcion__cuadricula {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+
+  @include desde(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dialogo-adopcion__selector {
+  width: 100%;
+  border-radius: 0.75rem;
+  border-width: 0px;
+  background-color: var(--color-fondo-franja);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    background-color: var(--color-blanco);
+    box-shadow: 0 0 0 2px rgb(144 134 81 / 0.3);
+  }
+}
+
+.dialogo-adopcion__campo-texto {
+  width: 100%;
+  resize: none;
+  border-radius: 0.75rem;
+  border-width: 0px;
+  background-color: var(--color-fondo-franja);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    background-color: var(--color-blanco);
+    box-shadow: 0 0 0 2px rgb(144 134 81 / 0.3);
+  }
+}
+
+.dialogo-adopcion__tarjeta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-gris-tarjeta);
+  padding: 0.75rem;
+}
+
+.dialogo-adopcion__icono-3 {
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--color-titulo-tarjeta);
+}
+
+.dialogo-adopcion__texto-2 {
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.375;
+  color: var(--color-texto-tarjeta);
+}
+
+// Botones fijos al pie del diálogo
+.dialogo-adopcion__fila-3 {
+  display: flex;
+  flex-shrink: 0;
+  border-top: 1px solid var(--color-gris-tarjeta);
+  padding: 1rem 1.5rem 1.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.dialogo-adopcion__boton-2 {
+  border-radius: 9999px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-family: var(--fuente-titulos);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: var(--color-negro);
+
+  &:hover {
+    background-color: var(--color-gris-tarjeta);
+  }
+}
+
+.dialogo-adopcion__boton-3 {
+  border-radius: 9999px;
+  background-color: var(--color-oro);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-family: var(--fuente-titulos);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  color: var(--color-blanco);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  @include transicion-color;
+
+  &:hover {
+    background-color: var(--color-oro-oscuro);
+  }
+}

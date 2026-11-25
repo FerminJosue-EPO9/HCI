@@ -1,0 +1,42 @@
+<div class="catalogo-adopcion__tarjeta-4">
+  <div class="catalogo-adopcion__tarjeta-5">
+    <div class="catalogo-adopcion__fila-2">
+      <span class="material-symbols-outlined catalogo-adopcion__icono-2">filter_alt</span>
+      <span class="catalogo-adopcion__resalte-7">Filtros de Búsqueda</span>
+    </div>
+    <button class="catalogo-adopcion__boton-2" type="button" (click)="catalogo.restablecer()">
+      <span class="material-symbols-outlined catalogo-adopcion__icono-3">restart_alt</span>
+      Restablecer
+    </button>
+  </div>
+
+  <div class="catalogo-adopcion__cuadricula-2">
+    @for (grupo of catalogo.grupos; track grupo.clave) {
+      <div class="catalogo-adopcion__columna-2" role="group" [attr.aria-label]="grupo.etiqueta">
+        <span class="catalogo-adopcion__etiqueta-campo">{{ grupo.etiqueta }}</span>
+        <div class="catalogo-adopcion__fila-3">
+          @for (opcion of grupo.opciones; track opcion.valor) {
+            @let activo = catalogo.filtros()[grupo.clave] === opcion.valor;
+            <button
+              class="catalogo-adopcion__filtro"
+              type="button"
+              [class.active]="activo"
+              [attr.aria-pressed]="activo"
+              (click)="catalogo.seleccionar(grupo.clave, opcion.valor)"
+            >
+              {{ opcion.etiqueta }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="catalogo-adopcion__fila-4">
+    <span aria-live="polite">{{ catalogo.resumen() }}</span>
+    <span class="catalogo-adopcion__resalte-8">
+      <span class="material-symbols-outlined catalogo-adopcion__icono-4">verified</span> Criterio
+      Médico Estricto
+    </span>
+  </div>
+</div>

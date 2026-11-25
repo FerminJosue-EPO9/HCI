@@ -1,0 +1,28 @@
+<div class="barra-contacto">
+  <div class="barra-contacto__fila">
+    <div class="barra-contacto__insignia-icono">
+      <span class="material-symbols-outlined barra-contacto__icono">contact_support</span>
+    </div>
+    <div class="barra-contacto__bloque">
+      <p class="barra-contacto__titulo">¿Tienes dudas o deseas apadrinar?</p>
+      <p class="barra-contacto__texto">
+        WhatsApp directo: {{ organizacion.whatsapp }} · Atención con cita en Loma Bonita
+      </p>
+    </div>
+  </div>
+  <div class="barra-contacto__acciones">
+    <a
+      class="barra-contacto__boton"
+      [href]="organizacion.enlaceWhatsapp()"
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <span class="material-symbols-outlined barra-contacto__boton-icono">chat</span>
+      <span>WhatsApp</span>
+    </a>
+    <a class="barra-contacto__boton" routerLink="/como-ayudar" fragment="donaciones-economicas">
+      <span class="material-symbols-outlined barra-contacto__boton-icono">content_paste</span>
+      <span>Donar</span>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+<section class="cartelera">
+  <div class="cartelera__columna-2">
+    <div>
+      <p class="cartelera__texto-2">Actividades y Recaudación</p>
+      <h2 class="cartelera__titulo">Cartelera de Eventos Destacados</h2>
+    </div>
+    <p class="cartelera__texto-3">
+      Participa, diviértete y colabora directamente para solventar gastos médicos y manutención de
+      nuestros protegidos.
+    </p>
+  </div>
+
+  <app-carrusel descripcion="Cartelera de eventos" variante="cartel">
+    @for (evento of eventos; track evento.titulo) {
+      <article *appDiapositivaCarrusel class="cartelera__tarjeta-2">
+        <div
+          class="cartelera__capa"
+          [style.--proporcion]="evento.imagen.ancho + ' / ' + evento.imagen.alto"
+        >
+          <img
+            class="cartelera__imagen"
+            [ngSrc]="evento.imagen.ruta"
+            [alt]="evento.imagen.alt"
+            fill
+            [priority]="$first"
+          />
+        </div>
+        <div class="cartelera__columna">
+          <div class="cartelera__tarjeta-3">
+            <span>{{ evento.insignia }}</span>
+          </div>
+          <h3 class="cartelera__subtitulo">{{ evento.titulo }}</h3>
+          <p class="cartelera__texto-4">
+            @for (tramo of evento.descripcion; track $index) {
+              @if (tramo.destacado) {
+                <strong class="cartelera__negrita">{{ tramo.texto }}</strong>
+              } @else {
+                {{ tramo.texto }}
+              }
+            }
+          </p>
+          <div class="cartelera__fila-2">
+            @for (dato of evento.datos; track dato.icono) {
+              <div class="cartelera__tarjeta-12">
+                <div class="cartelera__insignia-icono">
+                  <span class="material-symbols-outlined cartelera__icono">{{ dato.icono }}</span>
+                </div>
+                <div>
+                  <div class="cartelera__bloque-5">
+                    {{ dato.valor }}
+                    @if (dato.unidad) {
+                      <span class="cartelera__resalte">{{ dato.unidad }}</span>
+                    }
+                  </div>
+                  <p class="cartelera__texto">{{ dato.descripcion }}</p>
+                </div>
+              </div>
+            }
+          </div>
+          <div class="cartelera__fila">
+            @for (fecha of evento.fechas; track fecha.texto) {
+              <div class="cartelera__tarjeta">
+                <span class="material-symbols-outlined cartelera__icono-3">{{ fecha.icono }}</span>
+                <span>{{ fecha.texto }}</span>
+              </div>
+            }
+          </div>
+          <div class="cartelera__tarjeta-5">
+            <span class="material-symbols-outlined cartelera__icono-4">location_on</span>
+            <span>{{ evento.ubicacion }}</span>
+          </div>
+          <div class="cartelera__bloque">
+            <a
+              class="cartelera__boton"
+              [href]="evento.boton.mensaje | enlaceWhatsapp"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span class="material-symbols-outlined cartelera__icono">chat</span
+              >{{ evento.boton.texto }}
+            </a>
+          </div>
+        </div>
+      </article>
+    }
+  </app-carrusel>
+</section>

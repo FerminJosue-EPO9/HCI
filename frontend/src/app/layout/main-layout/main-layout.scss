@@ -1,0 +1,12 @@
+:host {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.principal {
+  width: 100%;
+  flex: 1 1 0%;
+  background-color: var(--color-blanco);
+  padding-top: 5rem; // alto del encabezado fijo
+}

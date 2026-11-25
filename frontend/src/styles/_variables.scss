@@ -1,0 +1,59 @@
+// ==========================================================
+// Variables de diseño (solo Sass: este archivo no genera CSS).
+// _base.scss convierte $colores y $fuentes en variables CSS
+// (--color-*, --fuente-*) en :root; los componentes usan siempre
+// var(--color-…), nunca el hexadecimal suelto.
+// El uso de cada color está en specifications.md ("Reglas de color").
+// ==========================================================
+
+// ---------- Paleta ----------
+$colores: (
+  // Principales
+  'oro': #b7ad8a,
+  'oro-texto': #908651,
+  'oro-oscuro': color-mix(in srgb, var(--color-oro) 82%, black),
+  'negro': #000000,
+  'blanco': #ffffff,
+  'parrafo': #5a4044,
+  'rosa-separador': #b5557d,
+  'borde-suave': color-mix(in srgb, var(--color-rosa-separador) 40%, white),
+  // Tarjetas grises
+  'gris-tarjeta': #e4e4e4,
+  'gris-mosaico': #d3d2d1,
+  'gris-claro': color-mix(in srgb, var(--color-gris-tarjeta) 50%, white),
+  'insignia-evento': #e8e6e2,
+  'titulo-tarjeta': #4a2c11,
+  'texto-tarjeta': #514b4b,
+  'icono-mosaico': #33281f,
+  'blanco-calido': #fffdfd,
+  'texto-tenue': #a19595,
+  'texto-cifras': #342a21,
+  // Formularios y estados
+  'fondo-franja': #fbfbfb,
+  'verde': #006444,
+  'verde-vivo': #008058,
+  'verde-palido': #d4ffe5,
+);
+
+// ---------- Tipografía ----------
+$fuentes: (
+  'titulos': (
+    'Plus Jakarta Sans',
+    sans-serif,
+  ),
+  'texto': (
+    'Inter',
+    sans-serif,
+  ),
+);
+
+// ---------- Puntos de quiebre ----------
+// desde(md) = (width >= 48rem) · hasta(md) = (width < 48rem). Con el tamaño de letra
+// predeterminado del navegador equivalen a 380, 640, 768, 1024 y 1280 de ancho.
+$puntos-de-quiebre: (
+  'xs': 23.75rem,
+  'sm': 40rem,
+  'md': 48rem,
+  'lg': 64rem,
+  'xl': 80rem,
+);

@@ -1,0 +1,206 @@
+<section class="formulario-contacto">
+  <div class="formulario-contacto__contenedor">
+    <div class="formulario-contacto__contenedor-2" id="contacto-formulario">
+      <span class="formulario-contacto__etiqueta">Canales Abiertos</span>
+      <h2 class="formulario-contacto__titulo">
+        ¡Queremos escucharte, escríbenos o mejor aún, visítanos!
+      </h2>
+      <p class="formulario-contacto__texto">
+        Tu mensaje llega directamente a nuestro equipo de coordinación de rescate y voluntarios. Te
+        daremos respuesta puntual y cuidadosa.
+      </p>
+    </div>
+
+    <div class="formulario-contacto__cuadricula">
+      <!-- Formulario -->
+      <div class="formulario-contacto__tarjeta">
+        <div class="formulario-contacto__fila">
+          <div class="formulario-contacto__insignia-icono">
+            <span class="material-symbols-outlined formulario-contacto__icono">edit_note</span>
+          </div>
+          <div>
+            <h3 class="formulario-contacto__subtitulo">Envíanos un mensaje</h3>
+            <p class="formulario-contacto__texto-2">
+              Completa los campos y resolveremos tu inquietud con amor.
+            </p>
+          </div>
+        </div>
+
+        <form class="formulario-contacto__formulario" (submit)="enviar($event)">
+          <div class="formulario-contacto__columna">
+            <label class="formulario-contacto__etiqueta-campo" for="contacto-nombre">
+              Nombre completo <span class="formulario-contacto__resalte">*</span>
+            </label>
+            <div class="formulario-contacto__bloque">
+              <span class="material-symbols-outlined formulario-contacto__icono-2">person</span>
+              <input
+                class="formulario-contacto__campo"
+                id="contacto-nombre"
+                type="text"
+                placeholder="Tu nombre completo"
+                [formField]="formulario.nombre"
+              />
+            </div>
+          </div>
+          <div class="formulario-contacto__columna">
+            <label class="formulario-contacto__etiqueta-campo" for="contacto-correo">
+              Correo electrónico <span class="formulario-contacto__resalte">*</span>
+            </label>
+            <div class="formulario-contacto__bloque">
+              <span class="material-symbols-outlined formulario-contacto__icono-2"
+                >alternate_email</span
+              >
+              <input
+                class="formulario-contacto__campo"
+                id="contacto-correo"
+                type="email"
+                placeholder="ejemplo@correo.com"
+                [formField]="formulario.correo"
+              />
+            </div>
+          </div>
+          <div class="formulario-contacto__columna">
+            <label class="formulario-contacto__etiqueta-campo" for="contacto-asunto">
+              Asunto <span class="formulario-contacto__resalte">*</span>
+            </label>
+            <div class="formulario-contacto__bloque">
+              <span class="material-symbols-outlined formulario-contacto__icono-2"
+                >help_outline</span
+              >
+              <select
+                class="formulario-contacto__selector"
+                id="contacto-asunto"
+                [formField]="formulario.asunto"
+              >
+                <option disabled value="">
+                  ¿En qué podemos ayudarte? ej. Adopción, Donativo...
+                </option>
+                @for (asunto of asuntos; track asunto.valor) {
+                  <option [value]="asunto.valor">{{ asunto.etiqueta }}</option>
+                }
+              </select>
+              <span class="material-symbols-outlined formulario-contacto__icono-3"
+                >expand_more</span
+              >
+            </div>
+          </div>
+          <div class="formulario-contacto__columna">
+            <label class="formulario-contacto__etiqueta-campo" for="contacto-mensaje">
+              Mensaje <span class="formulario-contacto__resalte">*</span>
+            </label>
+            <textarea
+              class="formulario-contacto__campo-texto"
+              id="contacto-mensaje"
+              rows="4"
+              placeholder="Escribe tu mensaje aquí..."
+              [formField]="formulario.mensaje"
+            ></textarea>
+          </div>
+
+          <button
+            class="formulario-contacto__boton-enviar"
+            type="submit"
+            [class.enviado]="estado() === 'enviado'"
+            [disabled]="estado() === 'enviando' || estado() === 'enviado'"
+          >
+            @if (estado() === 'enviando') {
+              <span class="material-symbols-outlined formulario-contacto__icono-cargando"
+                >progress_activity</span
+              >
+              {{ textoBoton() }}
+            } @else {
+              <span>{{ textoBoton() }}</span>
+              <span class="material-symbols-outlined formulario-contacto__icono-4">{{
+                estado() === 'enviado' ? 'check' : 'send'
+              }}</span>
+            }
+          </button>
+
+          @if (agradecimientoVisible()) {
+            <app-mensaje-exito>
+              ¡Gracias por escribirnos! Hemos recibido tu solicitud y te contactaremos en breve.
+            </app-mensaje-exito>
+          }
+
+          <div class="formulario-contacto__fila-2">
+            <span class="material-symbols-outlined formulario-contacto__icono-5">info</span>
+            <p class="formulario-contacto__texto-3">
+              <strong class="formulario-contacto__negrita">Horario de respuesta promedio:</strong>
+              menos de 24 horas. Para urgencias médicas o rescates inmediatos, te recomendamos
+              contactar vía WhatsApp directo.
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Mapa e información del refugio -->
+      <div class="formulario-contacto__columna-2" id="ubicacion">
+        <div class="formulario-contacto__tarjeta-3">
+          <div class="formulario-contacto__bloque-2">
+            <iframe
+              class="formulario-contacto__mapa"
+              title="Ubicación Patitas Suaves Xalapa"
+              src="https://maps.google.com/maps?q=Colonia%20Loma%20Bonita%2C%20Xalapa%2C%20Veracruz&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <div class="formulario-contacto__capa">
+              <span class="formulario-contacto__etiqueta-2"></span>
+              Zona Loma Bonita / Revolución
+            </div>
+          </div>
+          <div class="formulario-contacto__tarjeta-4">
+            <div class="formulario-contacto__fila-3">
+              <div class="formulario-contacto__insignia-icono-2">
+                <span class="material-symbols-outlined formulario-contacto__icono"
+                  >location_on</span
+                >
+              </div>
+              <div class="formulario-contacto__columna-3">
+                <p class="formulario-contacto__texto-4">Dirección del Refugio y Centro de Acopio</p>
+                <p class="formulario-contacto__texto-5">
+                  Calle 22 de Febrero #7 (o Calle Roque González #7A), Colonia Loma Bonita /
+                  Revolución, C.P. 91100, Xalapa, Veracruz.
+                </p>
+              </div>
+            </div>
+            <div class="formulario-contacto__tarjeta-5">
+              <span class="material-symbols-outlined formulario-contacto__icono-6">warning</span>
+              <p class="formulario-contacto__texto-6">
+                <strong class="formulario-contacto__negrita-2">Importante:</strong> Visitas
+                únicamente bajo cita previa para salvaguardar el entorno clínico, proceso de
+                cuarentena y bienestar de los animales rescatados.
+              </p>
+            </div>
+            <div class="formulario-contacto__fila-4">
+              <a
+                class="formulario-contacto__boton-2"
+                href="https://maps.google.com/?q=Colonia+Loma+Bonita+Xalapa+Veracruz"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="material-symbols-outlined formulario-contacto__icono-7"
+                  >directions</span
+                >
+                Cómo llegar en Google Maps
+              </a>
+              <a
+                class="formulario-contacto__boton-3"
+                [href]="
+                  'Hola, quisiera agendar una cita previa para visitar el refugio' | enlaceWhatsapp
+                "
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="material-symbols-outlined formulario-contacto__icono-7"
+                  >calendar_today</span
+                >
+                Agendar Cita
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

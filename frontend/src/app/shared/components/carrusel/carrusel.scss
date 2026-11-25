@@ -1,0 +1,167 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  width: 100%;
+  background-color: var(--color-blanco);
+}
+
+.carrusel-eventos__contenedor {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding: 0 1.5rem 4.5rem; // en celular las flechas van debajo
+
+  @include desde(md) {
+    padding: 0 4.5rem;
+  }
+
+  @include desde(lg) {
+    padding-left: 6.375rem;
+    padding-right: 6.375rem;
+  }
+}
+
+.carrusel-eventos__ventana {
+  overflow: hidden;
+  border-radius: 1.75rem;
+}
+
+.carrusel-eventos__pista {
+  display: flex;
+  transform: translateX(calc(var(--carrusel-indice, 0) * -100%));
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 500ms;
+  touch-action: pan-y;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0ms;
+  }
+}
+
+.carrusel-eventos__diapositiva {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 100%;
+  align-items: center;
+  background-color: var(--color-gris-tarjeta);
+  padding: 1.5rem;
+
+  @include desde(lg) {
+    padding: 2.75rem;
+  }
+}
+
+// Ocupa todo el ancho de la diapositiva; su contenido se estira a lo alto (variante cartel)
+.carrusel-eventos__contenido {
+  display: grid;
+  width: 100%;
+}
+
+// ---------- Flechas ----------
+
+.carrusel-eventos__flecha {
+  position: absolute;
+  bottom: 0.75rem;
+  z-index: 10;
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-blanco);
+  color: var(--color-titulo-tarjeta);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.15);
+  cursor: pointer;
+  transition-property: color, background-color, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--color-oro);
+    box-shadow: 0 6px 14px rgb(0 0 0 / 0.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-oro);
+    outline-offset: 3px;
+  }
+
+  @include desde(md) {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+}
+
+.carrusel-eventos__flecha-anterior {
+  left: calc(50% - 3.75rem);
+
+  @include desde(md) {
+    left: 0.75rem;
+  }
+
+  @include desde(lg) {
+    left: 1.75rem;
+  }
+}
+
+.carrusel-eventos__flecha-siguiente {
+  right: calc(50% - 3.75rem);
+
+  @include desde(md) {
+    right: 0.75rem;
+  }
+
+  @include desde(lg) {
+    right: 1.75rem;
+  }
+}
+
+.carrusel-eventos__icono-flecha {
+  font-size: 28px;
+}
+
+// Solo para lectores de pantalla: anuncia "Evento N de M" al cambiar
+.carrusel-eventos__estado {
+  @include solo-lectores;
+}
+
+// ---------- Variante "cartel": el contenido ocupa toda la diapositiva ----------
+
+:host(.carrusel-eventos--cartel) .carrusel-eventos__diapositiva,
+:host(.carrusel-eventos--cuadricula) .carrusel-eventos__diapositiva {
+  align-items: stretch;
+  padding: 1.25rem;
+
+  @include desde(md) {
+    padding: 0;
+  }
+}
+
+// ---------- Variante "cuadricula": páginas de fichas sin fondo ----------
+
+:host(.carrusel-eventos--cuadricula) {
+  .carrusel-eventos__ventana {
+    border-radius: 0;
+  }
+
+  .carrusel-eventos__diapositiva {
+    display: block;
+    background-color: transparent;
+  }
+
+  .carrusel-eventos__flecha {
+    @include desde(md) {
+      top: 9rem; // a la altura de la primera fila de fichas
+      transform: none;
+    }
+  }
+}

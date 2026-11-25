@@ -1,0 +1,35 @@
+<section class="historias">
+  <div class="historias__contenedor">
+    <span class="historias__resalte">Canal de Difusión Comunitaria</span>
+    <h2 class="historias__titulo">Canal dedicado a la difusión.</h2>
+    <p class="historias__texto-2">
+      Un espacio solidario para difundir casos de éxito, jornadas comunitarias, rescates y llamados
+      de apoyo en toda Xalapa.
+    </p>
+  </div>
+  <div class="historias__cuadricula">
+    @for (historia of historias; track historia.slug) {
+      <div class="historias__tarjeta">
+        <div class="historias__columna">
+          <div class="historias__bloque">
+            <img
+              class="historias__imagen"
+              [ngSrc]="historia.imagen"
+              [alt]="historia.alt"
+              fill
+              priority
+            />
+          </div>
+          <h3 class="historias__subtitulo">{{ historia.titulo }}</h3>
+          <p class="historias__texto">{{ historia.testimonio }}</p>
+        </div>
+        <div class="historias__bloque-2">
+          <a class="historias__boton" [routerLink]="['/comunidad/difusion', historia.slug]">
+            <span class="material-symbols-outlined historias__icono">search</span>
+            Saber más
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,421 @@
+@use 'mixins' as *;
+
+// Dos diseños:
+// - Celulares y tabletas (por debajo de lg): logo, nombre y botón de menú desplegable.
+// - Computadoras (desde lg): barra completa. Sus medidas usan proporcional(): son las del
+//   diseño en ventanas anchas y se reducen en proporción en las angostas, para que la barra
+//   quepa completa en cualquier computadora.
+
+.encabezado {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 50;
+  background-color: color-mix(in srgb, var(--color-blanco) 95%, transparent);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  @include transicion-total(300ms);
+}
+
+.encabezado__contenedor {
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  height: 5rem;
+  max-width: 80rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+
+  @include hasta(sm) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @include desde(lg) {
+    gap: proporcional(1rem);
+    padding-left: proporcional(3rem);
+    padding-right: proporcional(3rem);
+  }
+}
+
+// ---------- Logo y nombre ----------
+
+.encabezado__fila {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+
+  @include hasta(sm) {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  @include desde(lg) {
+    gap: proporcional(0.75rem);
+  }
+}
+
+.encabezado__logo {
+  height: 2.25rem;
+  width: auto;
+  object-fit: contain;
+
+  @include desde(lg) {
+    height: proporcional(2.25rem);
+  }
+}
+
+.encabezado__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--color-negro);
+
+  @include hasta(sm) {
+    white-space: nowrap;
+  }
+
+  @include hasta(xs) {
+    font-size: 1.0625rem;
+  }
+
+  @include desde(lg) {
+    font-size: proporcional(1.25rem);
+  }
+}
+
+.encabezado__resalte {
+  font-weight: 700;
+  color: var(--color-oro);
+}
+
+// ---------- Menú ----------
+
+.encabezado__navegacion {
+  display: none;
+  align-items: center;
+
+  // Computadoras: barra completa. Ocupa todo el alto del encabezado para que el ratón pueda
+  // bajar de una página a su submenú sin que este se cierre. El espacio entre páginas deja
+  // lugar a las flechitas de los submenús.
+  @include desde(lg) {
+    display: flex;
+    align-self: stretch;
+    align-items: stretch;
+    gap: proporcional(0.875rem);
+    font-size: proporcional(0.9375rem);
+    line-height: 1.6;
+  }
+
+  // Celulares y tabletas: menú desplegable bajo el encabezado; cada página con su letrero
+  // alineado a la derecha
+  @include hasta(lg) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    border-top: 1px solid var(--color-gris-tarjeta);
+    background-color: var(--color-blanco);
+    padding: 0.75rem 1.5rem 1.25rem;
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.08);
+
+    &.active {
+      display: flex;
+    }
+
+    .encabezado__elemento > a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.9375rem;
+      line-height: 1.25rem;
+    }
+
+    .encabezado__elemento > .encabezado__enlace {
+      color: var(--color-negro);
+
+      &:hover {
+        background-color: var(--color-gris-claro);
+        color: var(--color-oro-texto);
+      }
+    }
+  }
+
+  @include entre(md, lg) {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+.encabezado__enlace {
+  font-family: var(--fuente-titulos);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: var(--color-parrafo);
+  @include transicion-color;
+
+  &:hover {
+    color: var(--color-oro-texto);
+  }
+
+  @include desde(lg) {
+    font-size: proporcional(0.8125rem);
+    line-height: calc(18 / 13);
+  }
+}
+
+// Página actual: conserva la tipografía del texto (Inter) en negritas
+.encabezado__enlace-activo {
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--color-oro) 35%, transparent);
+  padding: 0.375rem 0.75rem;
+  font-weight: 700;
+  color: var(--color-titulo-tarjeta);
+  @include transicion-color;
+
+  @include desde(lg) {
+    padding: proporcional(0.375rem) proporcional(0.75rem);
+  }
+}
+
+// Página del menú con su submenú (computadoras)
+.encabezado__elemento {
+  @include desde(lg) {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.encabezado__etiqueta {
+  flex-shrink: 0;
+}
+
+// Flechita que indica que la página tiene submenú (solo computadoras)
+.encabezado__flecha {
+  display: none;
+
+  @include desde(lg) {
+    display: inline-block;
+    font-size: proporcional(0.875rem);
+    line-height: 1;
+    vertical-align: middle;
+  }
+}
+
+// Letrero de cada página en el menú desplegable (solo celulares y tabletas)
+.encabezado__descripcion {
+  min-width: 0;
+  text-align: right;
+  font-family: var(--fuente-texto);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: normal;
+  font-weight: 400;
+  color: var(--color-texto-tarjeta);
+
+  .encabezado__enlace-activo & {
+    color: var(--color-titulo-tarjeta);
+  }
+
+  @include desde(lg) {
+    display: none;
+  }
+}
+
+// Submenú (computadoras): recuadro blanco que cuelga del encabezado, alineado con el lado izquierdo
+// de su página; cada sección es una zona blanca con sombra ligera que se marca más al pasar el
+// ratón o al llegar con el teclado.
+.encabezado__submenu {
+  display: none;
+
+  @include desde(lg) {
+    position: absolute;
+    top: calc(100% - 0.75rem);
+    left: 0;
+    z-index: 10;
+    display: flex;
+    min-width: proporcional(12rem);
+    width: max-content;
+    flex-direction: column;
+    gap: proporcional(0.375rem);
+    border-radius: proporcional(0.75rem);
+    background-color: var(--color-blanco);
+    padding: proporcional(0.5rem);
+    box-shadow:
+      0 12px 24px rgb(0 0 0 / 0.08),
+      0 0 0 1px rgb(0 0 0 / 0.04);
+  }
+}
+
+.encabezado__subopcion {
+  display: block;
+  border-radius: proporcional(0.5rem);
+  background-color: var(--color-blanco);
+  padding: proporcional(0.625rem) proporcional(0.875rem);
+  font-family: var(--fuente-titulos);
+  font-size: proporcional(0.8125rem);
+  line-height: calc(18 / 13);
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-negro);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+  transition: box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.16);
+  }
+}
+
+// "Ingresar" como opción del menú desplegable (aún sin función)
+.encabezado__opcion-ingresar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 0.5rem;
+  background-color: transparent;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-family: var(--fuente-titulos);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: var(--color-negro);
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+
+  &:hover {
+    background-color: var(--color-gris-claro);
+    color: var(--color-oro-texto);
+  }
+
+  @include desde(lg) {
+    display: none;
+  }
+}
+
+// ---------- Acciones ----------
+
+.encabezado__acciones {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1rem;
+
+  @include desde(lg) {
+    gap: proporcional(0.75rem);
+  }
+}
+
+// "Donar Ahora / Apoyar" e "Ingresar" (computadora): botones principales oro
+.encabezado__boton-donar,
+.encabezado__boton-ingresar {
+  display: inline-flex;
+  transform: translate(0, 0);
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-oro);
+  padding: 0.625rem 1.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  color: var(--color-blanco);
+  box-shadow: 0 4px 12px rgb(144 134 81 / 0.25);
+  @include transicion-total(200ms);
+
+  &:hover {
+    transform: translateY(-0.125rem);
+    background-color: var(--color-oro-oscuro);
+    box-shadow: 0 6px 16px rgb(144 134 81 / 0.35);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @include desde(lg) {
+    padding: proporcional(0.625rem) proporcional(1.5rem);
+    font-size: proporcional(0.9375rem);
+    line-height: calc(20 / 15);
+  }
+}
+
+// En celular la donación sigue disponible en la barra flotante ("Donar")
+.encabezado__boton-donar {
+  @include hasta(sm) {
+    display: none;
+  }
+}
+
+.encabezado__boton-ingresar {
+  display: none;
+  cursor: pointer;
+
+  @include desde(lg) {
+    display: inline-flex;
+  }
+}
+
+.encabezado__boton-ingresar:focus-visible,
+.encabezado__opcion-ingresar:focus-visible,
+.encabezado__menu-boton:focus-visible {
+  outline: 2px solid var(--color-oro);
+  outline-offset: 2px;
+}
+
+// Botón del menú desplegable (celulares y tabletas)
+.encabezado__menu-boton {
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-gris-tarjeta);
+  background-color: var(--color-blanco);
+  color: var(--color-oro);
+  cursor: pointer;
+  transition-property: background-color, border-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+
+  &:hover {
+    background-color: var(--color-gris-claro);
+  }
+
+  @include desde(lg) {
+    display: none;
+  }
+}
+
+.encabezado__menu-icono {
+  font-size: 1.625rem;
+}

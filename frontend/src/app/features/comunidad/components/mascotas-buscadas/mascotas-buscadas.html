@@ -1,0 +1,115 @@
+<section class="extraviados">
+  <div class="extraviados__contenedor">
+    <div class="extraviados__columna-2">
+      <div>
+        <div class="extraviados__tarjeta-2">
+          <span class="material-symbols-outlined extraviados__icono">notifications_active</span>
+          Servicio Solidario Xalapa
+        </div>
+        <h2 class="extraviados__titulo">Mascotas Extraviadas / Buscadas</h2>
+        <p class="extraviados__texto-2">
+          Ayúdanos compartiendo. Los primeros minutos y horas son cruciales para que regresen con
+          sus familias.
+        </p>
+      </div>
+      <a
+        class="extraviados__boton-2"
+        [href]="'Hola, deseo difundir el reporte de una mascota extraviada' | enlaceWhatsapp"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <span class="material-symbols-outlined extraviados__icono-2">add_alert</span>
+        Publicar Reporte de Mascota Perdida
+      </a>
+    </div>
+
+    <!-- Perros | Gatos -->
+    <div class="extraviados__fila-2">
+      <div class="extraviados__selector" role="group" aria-label="Especie">
+        @for (opcion of especies; track opcion.valor) {
+          <button
+            class="extraviados__especie"
+            type="button"
+            [class.active]="especie() === opcion.valor"
+            [attr.aria-pressed]="especie() === opcion.valor"
+            (click)="especie.set(opcion.valor)"
+          >
+            @if (opcion.valor === 'perro') {
+              <span class="material-symbols-outlined extraviados__icono-3">pets</span>
+            } @else {
+              <svg
+                class="extraviados__grafico"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-1.42 8.5 0 3-2 6.5-7 6.5s-7-3.5-7-6.5C4 10 2.18 3.58 3.58 3c1.39-.58 4.64.26 6.42 2.26.65-.17 1.33-.26 2-.26z"
+                  fill="currentColor"
+                ></path>
+                <path d="M9 13v.01" stroke="white" stroke-width="2.5"></path>
+                <path d="M15 13v.01" stroke="white" stroke-width="2.5"></path>
+              </svg>
+            }
+            <span>{{ opcion.etiqueta }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Historial en páginas de 12 fichas -->
+    <app-carrusel
+      descripcion="Historial de mascotas buscadas"
+      etiqueta="Página"
+      variante="cuadricula"
+    >
+      @for (pagina of paginas(); track $index; let numeroPagina = $index) {
+        <div *appDiapositivaCarrusel class="extraviados__cuadricula">
+          @for (mascota of pagina; track $index; let posicion = $index) {
+            <div class="extraviados__tarjeta">
+              <div class="extraviados__bloque">
+                <!-- La primera fila puede quedar a la vista al abrir /comunidad#extraviados -->
+                <img
+                  class="extraviados__imagen"
+                  [ngSrc]="mascota.imagen"
+                  [alt]="mascota.alt"
+                  fill
+                  [priority]="numeroPagina === 0 && posicion < 3"
+                />
+                <span class="extraviados__etiqueta">Se Busca</span>
+              </div>
+              <div class="extraviados__columna">
+                <div class="extraviados__fila">
+                  <h3 class="extraviados__subtitulo">“{{ mascota.nombre }}”</h3>
+                  <span class="extraviados__resalte">{{ mascota.detalle }}</span>
+                </div>
+                <p class="extraviados__texto">{{ mascota.descripcion }}</p>
+                <div class="extraviados__columna-3">
+                  <span class="extraviados__resalte-2">
+                    <span class="material-symbols-outlined extraviados__icono">location_on</span
+                    >Zona:
+                    {{ mascota.zona }}
+                  </span>
+                  <span class="extraviados__resalte-3">Fecha: {{ mascota.fecha }}</span>
+                </div>
+              </div>
+              <a
+                class="extraviados__boton"
+                [href]="mascota.mensajeWhatsapp | enlaceWhatsapp"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="material-symbols-outlined extraviados__icono-4">phone_in_talk</span
+                >Contactar Familia
+              </a>
+            </div>
+          }
+        </div>
+      }
+    </app-carrusel>
+  </div>
+</section>

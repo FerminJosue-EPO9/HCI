@@ -1,0 +1,166 @@
+<section class="donaciones-economicas" id="donaciones-economicas">
+  <div class="donaciones-economicas__contenedor">
+    <div class="donaciones-economicas__cuadricula">
+      <div class="donaciones-economicas__columna-2">
+        <div class="donaciones-economicas__insignia">
+          <span class="donaciones-economicas__insignia-punto"></span>Canal prioritario
+        </div>
+        <h1 class="donaciones-economicas__titulo">Donaciones Económicas con Transparencia Total</h1>
+        <p class="donaciones-economicas__texto">
+          Las aportaciones monetarias son el pulmón financiero que cubre medicamentos de alta
+          especialidad, cirugías ortopédicas y hospitalizaciones 24/7.
+        </p>
+        <p class="donaciones-economicas__texto">
+          Por otro lado, si el apoyo que quieres dar está más enfocado a alimentos, juguetes,
+          material clínico y apoyo material/en especie, en general, dichos aportes son bien
+          recibidos igualmente, ya que facilitan el cuidado y la recuperación para todos los
+          animalitos.
+        </p>
+        <div class="donaciones-economicas__fila-2">
+          <a class="donaciones-economicas__boton-2" routerLink="/adopciones">
+            <span>Adoptar un amigo</span>
+            <span class="material-symbols-outlined donaciones-economicas__icono">pets</span>
+          </a>
+          <a
+            class="donaciones-economicas__boton-3"
+            routerLink="/como-ayudar"
+            fragment="donaciones-economicas"
+          >
+            <span>Cómo ayudar / donar</span>
+            <span class="material-symbols-outlined donaciones-economicas__icono"
+              >volunteer_activism</span
+            >
+          </a>
+        </div>
+      </div>
+      <div class="donaciones-economicas__fila-3">
+        <div class="donaciones-economicas__bloque">
+          <div class="donaciones-economicas__bloque-2">
+            <img
+              class="donaciones-economicas__imagen"
+              ngSrc="assets/images/portadas/donaciones.png"
+              width="354"
+              height="472"
+              alt="Donaciones en especie para el refugio Patitas Suaves"
+              priority
+            />
+          </div>
+          <div class="donaciones-economicas__capa">
+            <span class="material-symbols-outlined donaciones-economicas__icono-2"
+              >verified_user</span
+            >
+            <span>Todas las aportaciones ayudan a seguir</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Métodos de donación -->
+    <div class="donaciones-economicas__tarjeta-2">
+      <app-encabezado-seccion
+        class="donaciones-economicas__encabezado"
+        id="donaciones"
+        etiqueta="Donaciones"
+        titulo="Tu donativo llega directo a quienes más lo necesitan"
+        texto="Transfiere desde cualquier banco con nuestros datos oficiales y confírmalo por WhatsApp: así asignamos tu aportación a alimento, vacunas o tratamientos y te compartimos en qué se utilizó."
+      />
+
+      <div class="donaciones-economicas__cuadricula-2">
+        <!-- Transferencia SPEI -->
+        <div class="donaciones-economicas__tarjeta-5">
+          <div class="donaciones-economicas__columna-4">
+            <span class="donaciones-economicas__resalte-6">Transferencia SPEI México</span>
+            <h3 class="donaciones-economicas__subtitulo">Datos Bancarios Oficiales</h3>
+            <div class="donaciones-economicas__bloque-3">
+              <div class="donaciones-economicas__tarjeta">
+                <span class="donaciones-economicas__resalte">Banco Receptor</span>
+                <span class="donaciones-economicas__resalte-7">BBVA Bancomer</span>
+              </div>
+              <div class="donaciones-economicas__tarjeta">
+                <span class="donaciones-economicas__resalte">Beneficiario Titular</span>
+                <span class="donaciones-economicas__resalte-8">Patitas Suaves Xalapa A.C.</span>
+              </div>
+              <div class="donaciones-economicas__tarjeta-6">
+                <div class="donaciones-economicas__columna">
+                  <span class="donaciones-economicas__resalte"
+                    >CLABE Interbancaria (18 dígitos)</span
+                  >
+                  <span class="donaciones-economicas__resalte-9">{{ clabe.visible }}</span>
+                </div>
+                <button
+                  class="donaciones-economicas__boton-5"
+                  type="button"
+                  (click)="copiarClabe()"
+                >
+                  <span class="material-symbols-outlined donaciones-economicas__icono-4"
+                    >content_copy</span
+                  >
+                  <span aria-live="polite">{{ clabeCopiada() ? '¡Copiado!' : 'Copiar' }}</span>
+                </button>
+              </div>
+              <div class="donaciones-economicas__tarjeta">
+                <span class="donaciones-economicas__resalte">Concepto Recomendado</span>
+                <span class="donaciones-economicas__resalte-10">Donativo Salud + Tu Nombre</span>
+              </div>
+            </div>
+          </div>
+          <p class="donaciones-economicas__texto-3">
+            *Envía tu captura de transferencia por WhatsApp para asignarlo directamente a la ficha
+            del rescatado que desees apoyar.
+          </p>
+        </div>
+
+        <!-- Confirmación por WhatsApp -->
+        <div class="donaciones-economicas__tarjeta-7">
+          <div class="donaciones-economicas__columna-4">
+            <h3 class="donaciones-economicas__subtitulo">Confirmación y Padrinazgo Directo</h3>
+            <p class="donaciones-economicas__texto-4">
+              ¿Prefieres apadrinar un caso médico específico (cirugías, TVT, ortopedia) o requieres
+              recibo simple para seguimiento transparente? Coordínalo en tiempo real con nuestra
+              fundadora.
+            </p>
+            <div class="donaciones-economicas__tarjeta-8">
+              <div class="donaciones-economicas__fila-5">
+                <span class="material-symbols-outlined donaciones-economicas__icono-5"
+                  >receipt_long</span
+                >
+                <span>Te compartimos fotos de notas de clínica veterinaria</span>
+              </div>
+              <div class="donaciones-economicas__fila-5">
+                <span class="material-symbols-outlined donaciones-economicas__icono-2">update</span>
+                <span>Seguimiento semanal del perrito o gatito que elegiste</span>
+              </div>
+            </div>
+          </div>
+          <div class="donaciones-economicas__bloque-4">
+            <a
+              class="donaciones-economicas__boton-6"
+              [href]="
+                'Hola Patitas Suaves, deseo hacer un donativo económico para los rescatados'
+                  | enlaceWhatsapp
+              "
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span class="material-symbols-outlined donaciones-economicas__icono-6">chat</span>
+              Donar y Confirmar por WhatsApp (971 185 6342)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Garantía de transparencia -->
+      <div class="donaciones-economicas__tarjeta-9">
+        <div class="donaciones-economicas__insignia-icono-2">
+          <span class="material-symbols-outlined">clinical_notes</span>
+        </div>
+        <p class="donaciones-economicas__texto-2">
+          <strong class="donaciones-economicas__negrita">Garantía de Destino Clínico:</strong> En
+          Patitas Suaves no cobramos sueldos corporativos. El 100% de los fondos recibidos se
+          canaliza a consultas, medicamentos, alimentos e intervenciones veterinarias en clínicas
+          autorizadas de Xalapa.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,115 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.proximamente {
+  background-color: var(--color-blanco);
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+
+  @include desde(lg) {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+.proximamente__contenedor {
+  @include contenedor;
+  max-width: 42rem;
+  text-align: center;
+}
+
+.proximamente__etiqueta {
+  font-family: var(--fuente-titulos);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-rosa-separador);
+}
+
+.proximamente__titulo {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--fuente-titulos);
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--color-negro);
+}
+
+.proximamente__texto {
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.625;
+  color: var(--color-parrafo);
+}
+
+.proximamente__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 2rem;
+}
+
+// Botón principal: oro con texto blanco
+.proximamente__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-oro);
+  padding: 0.875rem 2rem;
+  font-family: var(--fuente-titulos);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  color: var(--color-blanco);
+  box-shadow: 0 10px 25px rgb(144 134 81 / 0.55);
+  @include transicion-total(200ms);
+
+  &:hover {
+    background-color: var(--color-oro-oscuro);
+  }
+}
+
+// Botón secundario fuera de tarjeta: blanco, texto negro e ícono oro
+.proximamente__boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-borde-suave) 50%, transparent);
+  background-color: var(--color-blanco);
+  padding: 0.875rem 1.75rem;
+  font-family: var(--fuente-titulos);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  color: var(--color-negro);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  @include transicion-total(200ms);
+
+  &:hover {
+    background-color: var(--color-gris-claro);
+  }
+
+  .proximamente__icono {
+    color: var(--color-oro);
+  }
+}
+
+.proximamente__icono {
+  font-size: 20px;
+}

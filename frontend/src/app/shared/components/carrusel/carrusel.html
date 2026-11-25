@@ -1,0 +1,53 @@
+<div class="carrusel-eventos__contenedor">
+  <button
+    class="carrusel-eventos__flecha carrusel-eventos__flecha-anterior"
+    type="button"
+    [attr.aria-label]="etiqueta() + ' anterior'"
+    [attr.aria-controls]="idPista"
+    [hidden]="total() < 2"
+    (click)="anterior()"
+  >
+    <span class="material-symbols-outlined carrusel-eventos__icono-flecha">chevron_left</span>
+  </button>
+
+  <div class="carrusel-eventos__ventana">
+    <div
+      class="carrusel-eventos__pista"
+      [id]="idPista"
+      [style.--carrusel-indice]="actual()"
+      (pointerdown)="empezarDeslizamiento($event)"
+      (pointerup)="terminarDeslizamiento($event)"
+      (pointercancel)="cancelarDeslizamiento()"
+    >
+      @for (diapositiva of diapositivas(); track diapositiva; let i = $index) {
+        <div
+          class="carrusel-eventos__diapositiva"
+          role="group"
+          aria-roledescription="diapositiva"
+          [attr.aria-label]="etiqueta() + ' ' + (i + 1) + ' de ' + total()"
+          [attr.aria-hidden]="i !== actual()"
+          [inert]="i !== actual()"
+        >
+          <div class="carrusel-eventos__contenido">
+            <ng-container [ngTemplateOutlet]="diapositiva.plantilla" />
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <button
+    class="carrusel-eventos__flecha carrusel-eventos__flecha-siguiente"
+    type="button"
+    [attr.aria-label]="etiqueta() + ' siguiente'"
+    [attr.aria-controls]="idPista"
+    [hidden]="total() < 2"
+    (click)="siguiente()"
+  >
+    <span class="material-symbols-outlined carrusel-eventos__icono-flecha">chevron_right</span>
+  </button>
+
+  <p class="carrusel-eventos__estado" aria-live="polite">
+    {{ etiqueta() }} {{ actual() + 1 }} de {{ total() }}
+  </p>
+</div>

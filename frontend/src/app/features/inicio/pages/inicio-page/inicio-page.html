@@ -1,0 +1,244 @@
+<!-- Portada y cifras de impacto -->
+<section class="portada-inicio">
+  <div class="portada-inicio__contenedor">
+    <div class="portada-inicio__cuadricula">
+      <div class="portada-inicio__columna">
+        <div class="portada-inicio__tarjeta-2">
+          <span class="material-symbols-outlined portada-inicio__icono-2">favorite</span>
+          <span class="portada-inicio__resalte-2"
+            >Rescate médico y dignificación animal en Xalapa</span
+          >
+        </div>
+        <h1 class="portada-inicio__titulo">
+          Buscando hacer un <br /><span class="portada-inicio__resalte-3">cambio</span><br />en la
+          sociedad
+        </h1>
+        <p class="portada-inicio__texto">
+          Nos enfocamos en la atención integral hacia casos críticos de rescate, adopción y
+          rehabilitación médica.<br />Gracias a ti ¡podemos darle a estos amiguitos una nueva
+          oportunidad!
+        </p>
+        <div class="portada-inicio__fila">
+          <a class="portada-inicio__boton" routerLink="/adopciones">
+            <span>Adoptar un amigo</span>
+            <span class="material-symbols-outlined portada-inicio__icono">pets</span>
+          </a>
+          <a class="portada-inicio__boton-2" routerLink="/como-ayudar">
+            <span>Cómo ayudar / donar</span>
+            <span class="material-symbols-outlined portada-inicio__icono">content_paste</span>
+          </a>
+        </div>
+        <div class="portada-inicio__cuadricula-2">
+          @for (cifra of cifras; track cifra.valor) {
+            <div class="portada-inicio__tarjeta">
+              <span class="portada-inicio__cifra">{{ cifra.valor }}</span>
+              <span class="portada-inicio__cifra-texto">{{ cifra.descripcion }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="portada-inicio__bloque">
+        <div class="portada-inicio__contenedor-2">
+          <div class="portada-inicio__bloque-2">
+            <img
+              class="portada-inicio__imagen"
+              ngSrc="assets/images/portadas/inicio.png"
+              width="384"
+              height="512"
+              alt="Atención y rescate en Patitas Suaves Xalapa"
+              priority
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mascotas listas para adopción -->
+<section class="adopciones-destacadas">
+  <div class="adopciones-destacadas__contenedor">
+    <div class="adopciones-destacadas__columna-2">
+      <div class="adopciones-destacadas__fila-2">Listos para encontrar familia</div>
+      <h2 class="adopciones-destacadas__titulo">Amiguitos listos para llenar tu hogar de amor</h2>
+      <p class="adopciones-destacadas__texto-2">
+        Cada mascota cuenta con expediente médico al día, vacunas completas, protocolo de
+        desparasitación y esterilización garantizada.
+      </p>
+    </div>
+
+    <div class="adopciones-destacadas__cuadricula">
+      @for (mascota of mascotas; track mascota.nombre) {
+        <div class="adopciones-destacadas__columna">
+          <div class="adopciones-destacadas__bloque">
+            <img
+              class="adopciones-destacadas__imagen"
+              [ngSrc]="mascota.imagen"
+              [alt]="mascota.nombre"
+              fill
+            />
+          </div>
+          <div class="adopciones-destacadas__columna-3">
+            <div>
+              <div class="adopciones-destacadas__fila">
+                <h3 class="adopciones-destacadas__subtitulo">{{ mascota.nombre }}</h3>
+                <span class="adopciones-destacadas__resalte">{{ mascota.edad }}</span>
+              </div>
+              <p class="adopciones-destacadas__texto">{{ mascota.descripcion }}</p>
+            </div>
+            <div class="adopciones-destacadas__columna-4">
+              <div class="adopciones-destacadas__fila-3">
+                <span class="material-symbols-outlined adopciones-destacadas__icono"
+                  >check_circle</span
+                >
+                <span>Esterilizado</span>
+              </div>
+              <a class="adopciones-destacadas__boton" routerLink="/adopciones">Conocer historia</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <app-ficha-llamado
+      icono="assignment_turned_in"
+      titulo="¿Deseas adoptar de forma responsable?"
+      texto="¡Mira todas las opciones que tenemos para ofrecerte y conoce a tu nuevo amigo hoy!"
+      textoBoton="Ver todo el catálogo de adopción"
+      enlace="/adopciones"
+    />
+  </div>
+</section>
+
+<!-- Próximos eventos -->
+<section class="actividades">
+  <div class="actividades__contenedor">
+    <div class="actividades__columna">
+      <div class="actividades__fila">Próximos eventos y actividades</div>
+      <h2 class="actividades__titulo">Conozca todas las actividades que estamos impulsando</h2>
+      <p class="actividades__texto">
+        ¡Desde ventas en las que puedes apoyarnos comprando, hasta actividades en las que puedes
+        formar parte e impulsar el refugio!
+      </p>
+    </div>
+  </div>
+</section>
+
+<app-carrusel descripcion="Próximos eventos y actividades">
+  <!-- Evento 1: Programa especial "Adopta por un Día" (evento más reciente) -->
+  <div *appDiapositivaCarrusel class="adopta-por-un-dia__cuadricula">
+    <div class="adopta-por-un-dia__fila">
+      <div class="adopta-por-un-dia__bloque">
+        <img
+          class="adopta-por-un-dia__imagen"
+          ngSrc="assets/images/eventos/adopta-por-un-dia.png"
+          width="430"
+          height="384"
+          alt="Adopta No Compres - Programa Especial Adopta por un Día"
+        />
+      </div>
+    </div>
+    <div class="adopta-por-un-dia__columna">
+      <div class="adopta-por-un-dia__tarjeta-2">
+        <span class="material-symbols-outlined adopta-por-un-dia__icono-2">volunteer_activism</span>
+        <span class="adopta-por-un-dia__resalte">Evento más reciente</span>
+      </div>
+      <h2 class="adopta-por-un-dia__titulo">Programa Especial ‘Adopta por un Día’</h2>
+      <p class="adopta-por-un-dia__texto-2">
+        ¿No puedes adoptar de forma definitiva en este momento pero deseas regalar horas de amor?
+        Invitamos a estudiantes de la Universidad Veracruzana, Universidad del Istmo y a toda la
+        ciudadanía a acompañar, pasear y consentir a nuestros perritos de la tercera edad o en
+        convalecencia.
+      </p>
+      <div class="adopta-por-un-dia__cuadricula-2">
+        <div class="adopta-por-un-dia__tarjeta">
+          <span class="material-symbols-outlined adopta-por-un-dia__icono">schedule</span>
+          <div>
+            <h3 class="adopta-por-un-dia__subtitulo">2 Horas de Paseo Guiado</h3>
+            <p class="adopta-por-un-dia__texto">
+              Sábados y domingos en rutas controladas con staff de apoyo.
+            </p>
+          </div>
+        </div>
+        <div class="adopta-por-un-dia__tarjeta">
+          <span class="material-symbols-outlined adopta-por-un-dia__icono">school</span>
+          <div>
+            <h3 class="adopta-por-un-dia__subtitulo">Servicio Comunitario</h3>
+            <p class="adopta-por-un-dia__texto">
+              Válido para constancias universitarias de voluntariado cívico.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="adopta-por-un-dia__bloque-2">
+        <a
+          class="adopta-por-un-dia__boton"
+          [href]="
+            'Hola, me gustaría agendar un paseo solidario en Adopta por un Día' | enlaceWhatsapp
+          "
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <span class="material-symbols-outlined adopta-por-un-dia__icono-3">chat</span>
+          <span>Agendar paseo solidario vía WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evento 2: Colaboración con YurizPizzas -->
+  <div *appDiapositivaCarrusel class="actividades__cuadricula">
+    <div class="actividades__columna-2">
+      <div class="actividades__tarjeta-2">
+        <span class="material-symbols-outlined actividades__icono-2">receipt_long</span>
+        <span class="actividades__resalte">Recaudación Solidaria</span>
+      </div>
+      <h2 class="actividades__titulo-2">
+        ¿Nos echas una patita comprando?<br />Colaboración con YurizPizzas
+      </h2>
+      <p class="actividades__texto-2">
+        Nuestros peludos reciben alimento y atención médica gracias a tu apoyo. Únete a nuestra
+        colaboración especial con Yuripizzas y disfruta de una deliciosa pizza; cada compra nos
+        ayuda directamente a recaudar fondos para continuar con el cuidado, alimento y recuperación
+        de nuestros rescatados.
+      </p>
+      <div class="actividades__bloque">
+        <a
+          class="actividades__boton"
+          [href]="
+            'Hola, quisiera información sobre la colaboración con YurizPizzas' | enlaceWhatsapp
+          "
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <span class="material-symbols-outlined actividades__icono">chat</span>
+          <span>Solicitar información vía Whatsapp</span>
+        </a>
+      </div>
+    </div>
+    <div class="actividades__fila-2">
+      <div class="actividades__bloque-2">
+        <img
+          class="actividades__imagen"
+          ngSrc="assets/images/eventos/yurizpizzas.png"
+          width="435"
+          height="356"
+          alt="Colaboración YurizPizzas y Patitas Suaves"
+        />
+      </div>
+    </div>
+  </div>
+</app-carrusel>
+
+<!-- Comunidad -->
+<section class="comunidad-y-contacto">
+  <div class="comunidad-y-contacto__contenedor">
+    <app-ficha-llamado
+      icono="assignment_turned_in"
+      titulo="Forma parte de la comunidad, entérate de los próximos eventos"
+      texto="Revisa todas las actividades con las que puedes participar brindándonos tu ayuda: como colectas, ventas, programas y mucho más"
+      textoBoton="Eventos y comunidad"
+      enlace="/comunidad"
+    />
+  </div>
+</section>
